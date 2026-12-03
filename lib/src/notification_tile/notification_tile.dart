@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 
 import '../constants.dart';
@@ -54,22 +54,16 @@ class NotificationTile extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
-                  child: Text(
-                    cardTitle,
-                    style: kCardTopTextStyle,
-                    maxLines: 1,
-                  ),
+                  child: Text(cardTitle, style: kCardTopTextStyle, maxLines: 1),
                 ),
                 Text(
                   'Today ${DateFormat('h:mm a').format(date)}',
                   style: kCardTopTextStyle,
-                )
+                ),
               ],
             ),
           ),
-          SizedBox(
-            height: 17,
-          ),
+          SizedBox(height: 17),
           ListTile(
             leading: leading,
             title: Text(

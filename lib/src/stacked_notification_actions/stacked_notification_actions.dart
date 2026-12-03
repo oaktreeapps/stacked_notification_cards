@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// This widget will be shown at the top of the stacked card. It has title.
 /// and two [Button]s. 'showLess' and 'clear all'
@@ -27,27 +27,18 @@ class StackedNotificationActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Animation<double> opacity = Tween(begin: 0.0, end: 1.0).animate(
-      CurvedAnimation(
-        parent: controller,
-        curve: Interval(0.4, 0.6),
-      ),
-    );
+    final Animation<double> opacity = Tween(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: controller, curve: Interval(0.4, 0.6)));
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(
-        padding,
-        padding,
-        padding,
-        spacing,
-      ),
+      padding: EdgeInsets.fromLTRB(padding, padding, padding, spacing),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           title,
-          Expanded(
-            child: SizedBox(),
-          ),
+          Expanded(child: SizedBox()),
           // showLess button
           GestureDetector(
             onTap: () {
@@ -55,10 +46,7 @@ class StackedNotificationActions extends StatelessWidget {
             },
             child: Visibility(
               visible: notificationCount > 1,
-              child: Opacity(
-                opacity: opacity.value,
-                child: showLessAction,
-              ),
+              child: Opacity(opacity: opacity.value, child: showLessAction),
             ),
           ),
           // clear all button
@@ -71,7 +59,7 @@ class StackedNotificationActions extends StatelessWidget {
                 child: clearAllNotificationsAction,
               ),
             ),
-          )
+          ),
         ],
       ),
     );

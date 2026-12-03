@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:stacked_notification_cards/stacked_notification_cards.dart';
 
 void main() {

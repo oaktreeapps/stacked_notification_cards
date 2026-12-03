@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
 import '../model/notification_card.dart';
@@ -79,9 +79,7 @@ class StackedCards extends StatelessWidget {
         openThreshold: 0.25,
         closeThreshold: 0.5,
         motion: BehindMotion(),
-        dismissible: DismissiblePane(
-          onDismissed: () => onTapClearAll,
-        ),
+        dismissible: DismissiblePane(onDismissed: () => onTapClearAll),
         children: [
           SlideButton(
             padding: EdgeInsets.fromLTRB(
@@ -99,7 +97,7 @@ class StackedCards extends StatelessWidget {
               onTapClearAll();
             },
             child: clearAllStacked,
-          )
+          ),
         ],
       ),
       child: Stack(

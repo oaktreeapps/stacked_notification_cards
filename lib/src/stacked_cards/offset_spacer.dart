@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// This widget is stacked behind [AnimatedOffsetList],
 /// and provides the height when cards are fans out, otherwise they
@@ -41,17 +41,18 @@ class OffsetSpacer extends StatelessWidget {
       child: Container(
         margin: EdgeInsets.symmetric(horizontal: padding),
         key: ValueKey('SpacerSizedBox'),
-        height: Tween<double>(
-          begin: _getInitialHeight(),
-          end: notificationCount * (height + spacing),
-        )
-            .animate(
-              CurvedAnimation(
-                parent: controller,
-                curve: Interval(0.4, 0.8),
-              ),
-            )
-            .value,
+        height:
+            Tween<double>(
+                  begin: _getInitialHeight(),
+                  end: notificationCount * (height + spacing),
+                )
+                .animate(
+                  CurvedAnimation(
+                    parent: controller,
+                    curve: Interval(0.4, 0.8),
+                  ),
+                )
+                .value,
       ),
     );
   }

@@ -1,3 +1,9 @@
+## 0.1.0-dev.8
+- Upgrade `flutter_slidable` from `^4.0.3` to `^5.2.0`
+- Migrate from deprecated `package:flutter/material.dart` to `material_ui`
+- Raise SDK versions to `dart ^3.13.0` and `flutter >=3.47.0`
+- Format `lib/` with the current Dart formatter
+
 ## 0.1.0-dev.7
 - Upgrade `flutter_slidable` from `^3.1.1` to `^4.0.3`
 - Raise SDK versions to `dart ^3.6.`0 and `flutter >=3.27.0`

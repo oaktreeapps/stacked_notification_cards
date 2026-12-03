@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 
 import '../model/notification_card.dart';
@@ -89,14 +89,10 @@ class ExpandedList extends StatelessWidget {
   /// give bounce animation when cards are expanding.
   double _topPadding(int index) {
     return Tween<double>(
-            begin: _getSpacing(index, initialSpacing),
-            end: _getSpacing(index, spacing))
-        .animate(
-          CurvedAnimation(
-            parent: controller,
-            curve: Interval(0.8, 1.0),
-          ),
+          begin: _getSpacing(index, initialSpacing),
+          end: _getSpacing(index, spacing),
         )
+        .animate(CurvedAnimation(parent: controller, curve: Interval(0.8, 1.0)))
         .value;
   }
 
@@ -110,47 +106,45 @@ class ExpandedList extends StatelessWidget {
         child: Column(
           key: ValueKey('ExpandedList'),
           children: [
-            ...reversedList.map(
-              (notification) {
-                final index = reversedList.indexOf(notification);
-                return BuildWithAnimation(
-                  key: ValueKey(notification.date),
-                  // slidKey: ValueKey(notification.dateTime),
-                  onTapView: onTapViewCallback,
-                  view: view,
-                  clear: clear,
-                  containerHeight: containerHeight,
+            ...reversedList.map((notification) {
+              final index = reversedList.indexOf(notification);
+              return BuildWithAnimation(
+                key: ValueKey(notification.date),
+                // slidKey: ValueKey(notification.dateTime),
+                onTapView: onTapViewCallback,
+                view: view,
+                clear: clear,
+                containerHeight: containerHeight,
+                cornerRadius: cornerRadius,
+                onTapClear: onTapClearCallback,
+                spacing: _getSpacing(index, spacing),
+                boxShadow: boxShadow,
+                index: index,
+                tileColor: tileColor,
+                endPadding: _getEndPadding(index),
+                tilePadding: tilePadding,
+                child: NotificationTile(
+                  cardTitle: notificationCardTitle,
+                  date: notification.date,
+                  title: notification.title,
+                  leading: notification.leading,
+                  subtitle: notification.subtitle,
+                  spacing: spacing,
+                  height: containerHeight,
+                  color: tileColor,
                   cornerRadius: cornerRadius,
-                  onTapClear: onTapClearCallback,
-                  spacing: _getSpacing(index, spacing),
+                  titleTextStyle: titleTextStyle,
+                  subtitleTextStyle: subtitleTextStyle,
                   boxShadow: boxShadow,
-                  index: index,
-                  tileColor: tileColor,
-                  endPadding: _getEndPadding(index),
-                  tilePadding: tilePadding,
-                  child: NotificationTile(
-                    cardTitle: notificationCardTitle,
-                    date: notification.date,
-                    title: notification.title,
-                    leading: notification.leading,
-                    subtitle: notification.subtitle,
-                    spacing: spacing,
-                    height: containerHeight,
-                    color: tileColor,
-                    cornerRadius: cornerRadius,
-                    titleTextStyle: titleTextStyle,
-                    subtitleTextStyle: subtitleTextStyle,
-                    boxShadow: boxShadow,
-                    padding: EdgeInsets.fromLTRB(
-                      tilePadding,
-                      _topPadding(index),
-                      tilePadding,
-                      _getEndPadding(index),
-                    ),
+                  padding: EdgeInsets.fromLTRB(
+                    tilePadding,
+                    _topPadding(index),
+                    tilePadding,
+                    _getEndPadding(index),
                   ),
-                );
-              },
-            ),
+                ),
+              );
+            }),
           ],
         ),
       ),
@@ -216,19 +210,23 @@ class _BuildWithAnimationState extends State<BuildWithAnimation>
     return AnimatedBuilder(
       key: ValueKey('BuildWithAnimation'),
       animation: _animationController,
-      builder: (_, __) => Opacity(
-        opacity: Tween<double>(begin: 1.0, end: 0.0)
-            .animate(_animationController)
-            .value,
+      builder: (_, _) => Opacity(
+        opacity: Tween<double>(
+          begin: 1.0,
+          end: 0.0,
+        ).animate(_animationController).value,
         child: SizeTransition(
-          sizeFactor:
-              Tween<double>(begin: 1.0, end: 0.0).animate(_animationController),
+          sizeFactor: Tween<double>(
+            begin: 1.0,
+            end: 0.0,
+          ).animate(_animationController),
           child: Slidable(
             key: UniqueKey(),
             endActionPane: ActionPane(
               motion: BehindMotion(),
               dismissible: DismissiblePane(
-                  onDismissed: () => widget.onTapClear(widget.index)),
+                onDismissed: () => widget.onTapClear(widget.index),
+              ),
               children: [
                 SlideButton(
                   padding: EdgeInsets.fromLTRB(
@@ -260,8 +258,8 @@ class _BuildWithAnimationState extends State<BuildWithAnimation>
                   height: widget.containerHeight,
                   onTap: (context) {
                     _animationController.forward().then(
-                          (value) => widget.onTapClear(widget.index),
-                        );
+                      (value) => widget.onTapClear(widget.index),
+                    );
                   },
                   rightCornerRadius: widget.cornerRadius,
                   leftCornerRadius: widget.cornerRadius,
