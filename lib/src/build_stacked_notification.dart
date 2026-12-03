@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'stacked_cards/stacked_cards.dart';
 import 'stacked_cards/expanded_list.dart';
 
@@ -93,7 +94,7 @@ class _BuildStackedNotificationState extends State<BuildStackedNotification>
 
     return AnimatedBuilder(
       animation: _animationController,
-      builder: (_, __) => Column(
+      builder: (_, _) => Column(
         key: ValueKey('NotificationList'),
         children: [
           StackedNotificationActions(

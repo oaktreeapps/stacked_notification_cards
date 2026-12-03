@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:intl/intl.dart';
 
@@ -82,16 +82,13 @@ class LastNotificationCard extends StatelessWidget {
                       Text(
                         'Today ${DateFormat('h:mm a').format(notification.date)}',
                         style: kCardTopTextStyle,
-                      )
+                      ),
                     ],
                   ),
                 ),
               ),
               Transform.translate(
-                offset: Tween<Offset>(
-                  begin: Offset(0, 15),
-                  end: Offset(0, 10),
-                )
+                offset: Tween<Offset>(begin: Offset(0, 15), end: Offset(0, 10))
                     .animate(
                       CurvedAnimation(
                         parent: controller,
@@ -119,10 +116,7 @@ class LastNotificationCard extends StatelessWidget {
                 ),
               ),
               Transform.translate(
-                offset: Tween<Offset>(
-                  begin: Offset(0, 10),
-                  end: Offset(0, 50),
-                )
+                offset: Tween<Offset>(begin: Offset(0, 10), end: Offset(0, 50))
                     .animate(
                       CurvedAnimation(
                         parent: controller,
