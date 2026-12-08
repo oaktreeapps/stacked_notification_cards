@@ -3,7 +3,7 @@ description: A Flutter implementation of iOS style stacked notifications which c
 repository: https://github.com/oaktreeapps/stacked_notification_cards
 issue_tracker: https://github.com/oaktreeapps/stacked_notification_cards/issues
 
-version: 0.1.0-dev.8
+version: 1.0.0
 
 environment:
   sdk: ^3.13.0
