@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../stacked_notification_cards.dart';
 import '../notification_tile/notification_tile.dart';
@@ -98,31 +98,25 @@ class AnimatedOffsetList extends StatelessWidget {
   /// from initial to final.
   Offset _tileOffset(int index) {
     return Tween(
-            begin: Offset(0, _getInitialValue(index)),
-            end: Offset(0, _finalOffsetValue(index)))
-        .animate(
-          CurvedAnimation(parent: controller, curve: interval),
-        )
-        .value;
+      begin: Offset(0, _getInitialValue(index)),
+      end: Offset(0, _finalOffsetValue(index)),
+    ).animate(CurvedAnimation(parent: controller, curve: interval)).value;
   }
 
   /// Gives Tween animation scale value to scale each card
   /// from initial to final.
   double _tileScale(int index) {
-    return Tween(begin: _initialScaleValue(index), end: 1.0)
-        .animate(
-          CurvedAnimation(parent: controller, curve: interval),
-        )
-        .value;
+    return Tween(
+      begin: _initialScaleValue(index),
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: controller, curve: interval)).value;
   }
 
   /// Gives Tween animation opacity value to make transparent
   /// each card from initial to final.
   double _tileOpacity(int index) {
     return Tween(begin: _initialOpacityValue(index), end: 1.0)
-        .animate(
-          CurvedAnimation(parent: controller, curve: opacityInterval),
-        )
+        .animate(CurvedAnimation(parent: controller, curve: opacityInterval))
         .value;
   }
 
@@ -145,40 +139,36 @@ class AnimatedOffsetList extends StatelessWidget {
       child: Stack(
         key: ValueKey('AnimatedOffsetList'),
         children: [
-          ...notificationCards.map(
-            (notification) {
-              final index = notificationCards.indexOf(notification);
-              return Transform.translate(
-                offset: _tileOffset(index),
-                child: Transform.scale(
-                  alignment: Alignment.bottomCenter,
-                  scale: _tileScale(index),
-                  child: Opacity(
-                    opacity: _tileOpacity(index),
-                    child: Visibility(
-                      visible: _lastCardVisibility(index),
-                      child: NotificationTile(
-                        cardTitle: notificationCardTitle,
-                        date: notification.date,
-                        title: notification.title,
-                        subtitle: notification.subtitle,
-                        leading: notification.leading,
-                        height: height,
-                        color: tileColor,
-                        cornerRadius: cornerRadius,
-                        titleTextStyle: titleTextStyle,
-                        subtitleTextStyle: subtitleTextStyle,
-                        boxShadow: boxShadow,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: padding,
-                        ),
-                      ),
+          ...notificationCards.map((notification) {
+            final index = notificationCards.indexOf(notification);
+            return Transform.translate(
+              offset: _tileOffset(index),
+              child: Transform.scale(
+                alignment: Alignment.bottomCenter,
+                scale: _tileScale(index),
+                child: Opacity(
+                  opacity: _tileOpacity(index),
+                  child: Visibility(
+                    visible: _lastCardVisibility(index),
+                    child: NotificationTile(
+                      cardTitle: notificationCardTitle,
+                      date: notification.date,
+                      title: notification.title,
+                      subtitle: notification.subtitle,
+                      leading: notification.leading,
+                      height: height,
+                      color: tileColor,
+                      cornerRadius: cornerRadius,
+                      titleTextStyle: titleTextStyle,
+                      subtitleTextStyle: subtitleTextStyle,
+                      boxShadow: boxShadow,
+                      padding: EdgeInsets.symmetric(horizontal: padding),
                     ),
                   ),
                 ),
-              );
-            },
-          )
+              ),
+            );
+          }),
         ],
       ),
     );

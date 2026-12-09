@@ -1,5 +1,5 @@
 import 'package:stacked_notification_cards/src/model/notification_card.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 List<NotificationCard> dataList1 = [
   NotificationCard(

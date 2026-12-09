@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const TextStyle kCardTopTextStyle = TextStyle(
   color: Color(0xFF818181),

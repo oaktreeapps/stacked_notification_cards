@@ -1,6 +1,6 @@
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'src/build_stacked_notification.dart';
 import 'src/model/notification_card.dart';
@@ -62,8 +62,8 @@ class StackedNotificationCards extends StatelessWidget {
   /// Used to clear the notification.
   final Widget cardClearButton;
 
-  /// Callback when tapped on cardViewButton widget after sliding card. This callback 
-  /// is used to show more details about the notification 
+  /// Callback when tapped on cardViewButton widget after sliding card. This callback
+  /// is used to show more details about the notification
   final OnTapSlidButtonCallback onTapViewCallback;
 
   /// Callback when tapped on cardClearButton widget after sliding card. This callback
@@ -117,9 +117,7 @@ class StackedNotificationCards extends StatelessWidget {
         showLessAction: showLessAction,
       );
     } else {
-      return SizedBox.shrink(
-        key: ValueKey('EmptySizedBox'),
-      );
+      return SizedBox.shrink(key: ValueKey('EmptySizedBox'));
     }
   }
 }
